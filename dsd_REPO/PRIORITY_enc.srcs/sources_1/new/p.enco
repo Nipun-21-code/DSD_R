@@ -1,0 +1,26 @@
+  `timescale 1ns/1ps
+  
+ 
+   module priority_encoder8(
+   input D7,D6,D5,D4,D3,D2,D1,D0,
+    output Y2,Y1,Y0,
+    output V
+);
+
+wire p7,p6,p5,p4,p3,p2,p1,p0;
+
+assign p7 = D7;
+assign p6 = (~D7) & D6;
+assign p5 = (~D7) & (~D6) & D5;
+assign p4 = (~D7) & (~D6) & (~D5) & D4;
+assign p3 = (~D7) & (~D6) & (~D5) & (~D4) & D3;
+assign p2 = (~D7) & (~D6) & (~D5) & (~D4) & (~D3) & D2;
+assign p1 = (~D7) & (~D6) & (~D5) & (~D4) & (~D3) & (~D2) & D1;
+assign p0 = (~D7) & (~D6) & (~D5) & (~D4) & (~D3) & (~D2) & (~D1) & D0;
+
+assign Y2 = p7 | p6 | p5 | p4;
+assign Y1 = p7 | p6 | p3 | p2;
+assign Y0 = p7 | p5 | p3 | p1;
+assign V  = D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0;
+
+endmodule
